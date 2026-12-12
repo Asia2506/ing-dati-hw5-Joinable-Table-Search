@@ -1,0 +1,71 @@
+# Tabelle costruite a mano. "== nome" apre una tabella, la prima riga è l'intestazione.
+# La query di riferimento è citta.Citta = {roma, milano, torino, napoli, la spezia, firenze}.
+
+== citta
+Citta | Regione
+Roma | Lazio
+Milano | Lombardia
+Torino | Piemonte
+Napoli | Campania
+La Spezia | Liguria
+Firenze | Toscana
+
+# Overlap 6: stessi valori, con maiuscole e spazi diversi
+== province
+Sigla | Capoluogo
+RM | ROMA
+MI | milano
+TO | Torino
+NA | Napoli
+SP | La  Spezia
+FI | Firenze
+
+# Overlap 5: Roma compare due volte ma conta una sola
+== musei
+Museo | Citta
+Uffizi | Firenze
+Musei Capitolini | Roma
+Galleria Borghese | roma
+Brera | Milano
+Museo Egizio | Torino
+Capodimonte | Napoli
+
+# Citta: overlap 5, pari merito con musei. Squadra: overlap 2 accidentale (Roma, Napoli)
+== squadre
+Squadra | Citta | Scudetti
+Juventus | Torino | 36
+Inter | Milano | 20
+Milan | Milano | 19
+Roma | Roma | 3
+Napoli | Napoli | 4
+Fiorentina | Firenze | 2
+
+# Overlap 3, con celle nulle
+== aeroporti
+Codice | Citta
+FCO | Roma
+MXP | Milano
+TRN | Torino
+XXX | —
+YYY |
+
+# Overlap 1: "Milano (MI)" non coincide con "Milano"
+== cantanti
+Nome | Luogo
+Anna | Roma
+Bruno | n/a
+Carla | Milano (MI)
+
+# Overlap 1
+== capitali
+Capitale | Stato
+Roma | Italia
+Parigi | Francia
+Vienna | Austria
+
+# Overlap 0 con citta, anche se Prov indica le stesse entita in un altro formato
+== aziende
+Azienda | Prov
+Alfa | RM
+Beta | MI
+Gamma | TO
