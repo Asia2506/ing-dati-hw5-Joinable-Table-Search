@@ -1,2 +1,16 @@
-data/ 
-target/ 
+# Dataset, file derivati e indici Lucene: mai su GitHub
+/data/
+*.tar.gz
+
+# Build e ambienti locali
+target/
+.venv/
+__pycache__/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
