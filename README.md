@@ -33,6 +33,37 @@ python -m venv .venv
 .\.venv\Scripts\python scripts\plot_stats.py
 ```
 
+## Indice e ricerca
+
+Dopo le statistiche (che creano `data/derived/tables.bin`), si costruisce l'indice Lucene in `data/index`:
+
+```powershell
+.\mvnw.cmd -q compile exec:java "-Dexec.mainClass=it.uniroma3.idd.joinsearch.SearchCli" "-Dexec.args=index"
+```
+
+Sessione interattiva di ricerca (`help` elenca i comandi, `exit` esce):
+
+```powershell
+.\mvnw.cmd -q compile exec:java "-Dexec.mainClass=it.uniroma3.idd.joinsearch.SearchCli" "-Dexec.args=search"
+```
+
+```text
+page Serie_A
+outside Serie_A#2.1_2#0
+values Roma; Milano; Torino; Napoli; La Spezia; Firenze
+```
+
+Un `columnId` ha la forma `Pagina#tabella#colonna`. La prima ricerca è più lenta delle successive: la JVM
+e la cache del disco sono fredde.
+
+## Verifica di correttezza sul dataset
+
+Confronta i top-10 di 200 query reali con il calcolo esatto senza indice (circa 90 secondi):
+
+```powershell
+.\mvnw.cmd -q compile exec:java "-Dexec.mainClass=it.uniroma3.idd.joinsearch.eval.ExactnessExperiment"
+```
+
 ## Come una tabella diventa un insieme di insiemi
 
 - **Insieme**: i valori distinti di una colonna. **Token**: il valore intero di una cella.

@@ -9,13 +9,13 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 class InMemoryMergeListTest extends TopKOverlapSearcherContract {
 
     @Override
-    TopKOverlapSearcher build(List<ColumnSet> collection) {
+    protected TopKOverlapSearcher build(List<ColumnSet> collection) {
         return new InMemoryMergeList(collection);
     }
 
     @Test
     void readsEveryPostingOfTheQueryTokens() {
-        InMemoryMergeList.Execution e = new InMemoryMergeList(slideCollection()).execute(SLIDE_QUERY, 2);
+        MergeListExecution e = new InMemoryMergeList(slideCollection()).execute(SLIDE_QUERY, 2);
         assertEquals(24, e.postingsRead());
         assertEquals(18, e.candidates());
     }

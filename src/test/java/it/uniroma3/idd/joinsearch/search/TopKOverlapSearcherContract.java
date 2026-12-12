@@ -21,15 +21,15 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * Comportamento richiesto a ogni implementazione della ricerca top-k. I valori attesi degli esempi
  * sono scritti a mano, non calcolati dal codice.
  */
-abstract class TopKOverlapSearcherContract {
+public abstract class TopKOverlapSearcherContract {
 
-    abstract TopKOverlapSearcher build(List<ColumnSet> collection) throws IOException;
+    protected abstract TopKOverlapSearcher build(List<ColumnSet> collection) throws IOException;
 
-    static ColumnSet set(String id, String... tokens) {
+    protected static ColumnSet set(String id, String... tokens) {
         return new ColumnSet(id, "T-" + id, "P-" + id, new LinkedHashSet<>(List.of(tokens)));
     }
 
-    static Query query(String... tokens) {
+    protected static Query query(String... tokens) {
         return new Query(new LinkedHashSet<>(List.of(tokens)), null, null);
     }
 
@@ -42,7 +42,7 @@ abstract class TopKOverlapSearcherContract {
     }
 
     /** La collezione dell'esempio MergeList delle slide, ricostruita dalle tre posting list. */
-    static List<ColumnSet> slideCollection() {
+    protected static List<ColumnSet> slideCollection() {
         Map<String, Set<String>> sets = new TreeMap<>();
         Map<String, List<Integer>> postings = Map.of(
                 "roma", List.of(1, 2, 4, 11, 31, 45, 73, 74),
@@ -55,7 +55,7 @@ abstract class TopKOverlapSearcherContract {
         return out;
     }
 
-    static final Query SLIDE_QUERY = query("roma", "la spezia", "milano", "vienna");
+    protected static final Query SLIDE_QUERY = query("roma", "la spezia", "milano", "vienna");
 
     // --- Esempi delle slide ---
 
@@ -207,7 +207,7 @@ abstract class TopKOverlapSearcherContract {
         }
     }
 
-    int randomCollections() {
+    protected int randomCollections() {
         return 2000;
     }
 

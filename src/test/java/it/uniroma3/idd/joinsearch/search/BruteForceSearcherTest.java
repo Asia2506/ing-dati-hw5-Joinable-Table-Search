@@ -6,7 +6,7 @@ import java.util.List;
 class BruteForceSearcherTest extends TopKOverlapSearcherContract {
 
     @Override
-    TopKOverlapSearcher build(List<ColumnSet> collection) {
+    protected TopKOverlapSearcher build(List<ColumnSet> collection) {
         return new BruteForceSearcher(collection);
     }
 }

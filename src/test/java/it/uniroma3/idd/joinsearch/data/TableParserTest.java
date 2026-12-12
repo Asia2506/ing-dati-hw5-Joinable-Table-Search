@@ -92,6 +92,7 @@ class TableParserTest {
             assertEquals(t, r.next());
             assertEquals(t, r.next());
             assertNull(r.next());
+            assertNull(r.next(), "la fine del file deve restare tale");
         }
     }
 

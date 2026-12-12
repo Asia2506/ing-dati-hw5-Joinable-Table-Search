@@ -68,6 +68,7 @@ public final class TableStore {
 
     public static final class Reader implements Closeable {
         private final DataInputStream in;
+        private boolean finished = false;
 
         public Reader(Path file) throws IOException {
             in = new DataInputStream(new BufferedInputStream(Files.newInputStream(file), 1 << 20));
@@ -77,9 +78,10 @@ public final class TableStore {
             }
         }
 
-        /** Prossima tabella, oppure null a fine file. */
+        /** Prossima tabella, oppure null a fine file (anche se richiamato di nuovo). */
         public Table next() throws IOException {
-            if (in.readByte() == 0) {
+            if (finished || in.readByte() == 0) {
+                finished = true;
                 return null;
             }
             String id = string();
