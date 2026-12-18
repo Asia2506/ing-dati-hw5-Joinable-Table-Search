@@ -163,7 +163,7 @@ Quasi due terzi della perdita dipendono da entità scritte in modo diverso, che 
 - **La ground truth automatica è prudente.** Tutte le 10 coppie che segna come rilevanti sono sensate, ma ne scarta 16 altrettanto sensate. I valori di E2 sono quindi da leggere come una stima per difetto.
 - **Le colonne qualsiasi vanno peggio.** Gli errori sono punteggi di partite, numeri di gol e titoli uguali per caso.
 
-> **Nota.** I giudizi sono stati proposti con l'assistenza di un modello linguistico (Claude) e poi verificati dal gruppo coppia per coppia: il gruppo li ha confermati tutti e 54, annotando i casi dubbi. Giudizi e note sono in `results/eval/manual_judgments.csv`. Il campione è piccolo, quindi le percentuali sono indicative; inoltre una verifica a partire da giudizi già formulati può esserne influenzata.
+> **Nota.** I giudizi sono stati proposti con l'assistenza di un modello linguistico (Claude) e poi verificati dal gruppo coppia per coppia: il gruppo li ha confermati tutti e 54, annotando i casi dubbi. Giudizi e note sono in `results/eval/manual_judgments.csv`; il foglio compilato dal gruppo, con i collegamenti alle pagine Wikipedia e il confronto con i giudizi proposti, è `results/eval/revisione_giudizi.xlsx`. Il campione è piccolo, quindi le percentuali sono indicative; inoltre una verifica a partire da giudizi già formulati può esserne influenzata.
 
 ### E3. Ablazione della preparazione dei valori
 
@@ -190,6 +190,7 @@ Quasi due terzi della perdita dipendono da entità scritte in modo diverso, che 
 - **Minuscole, spazi e nulli da soli non cambiano l'efficacia** su queste query. Le colonne chiave con link sono già pulite: il risultato non si estende alle altre colonne.
 - **`StandardAnalyzer` trova colonne simili ma le ordina peggio.** CR@20 è vicina a quella del sistema (0,79 contro 0,82 su E2; 0,80 contro 0,79 sulle query nuove), ma P@1 e MAP@20 sono più basse su entrambi i campioni e i posting letti sono 55 volte di più.
 - **Togliere le repliche dei colspan** riduce il lavoro del 28%, ma sulle query nuove peggiora leggermente l'efficacia: le repliche sono state conservate.
+- **Il punto di partenza dell'analyzer è la pulizia leggera stessa.** Un controllo non riportato in tabella riscrive la pulizia leggera con i componenti di Lucene (`CellAnalyzers.LIGHT`, variante `ANALYZER_LIGHT` nei risultati). P@1 è identica, MAP@20 differisce di 0,0002 su E2 e di 0 sulle query nuove; l'unica differenza è la normalizzazione Unicode NFKC, che Lucene non applica. Le differenze in tabella dipendono quindi dalle regole aggiunte, non dal passaggio a Lucene.
 
 ### E4. Costo della query
 

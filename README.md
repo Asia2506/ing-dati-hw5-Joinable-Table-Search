@@ -81,6 +81,13 @@ Tabelle riassuntive e grafici:
 .\.venv\Scripts\python scripts\plot_eval.py
 ```
 
+Il controllo manuale di E2 parte da `results/eval/manual_sheet.csv`, prodotto da `JudgmentSheet`:
+
+- `revisione_giudizi.xlsx`: il foglio compilato dal gruppo. "Istruzioni" spiega il criterio, "Giudizi" contiene le
+  54 coppie con il giudizio e le note, "Confronto" li confronta con quelli proposti da Claude;
+- `manual_judgments.csv`: i giudizi finali, usati nella relazione;
+- `manual_entity_labels.csv`: le etichette automatiche delle stesse coppie, da aprire solo dopo aver giudicato.
+
 Gli indici degli esperimenti occupano circa 6 GB in `data/eval-indexes`; si possono cancellare alla fine.
 
 ## Come una tabella diventa un insieme di insiemi

@@ -17,7 +17,8 @@ from plot_stats import BLUE, INK, MUTED, compact, figure, number, save
 
 ORANGE = "#f47230"
 SYSTEM, LIGHT = "ANALYZER_CLEAN", "STANDARD"
-# ANALYZER_LIGHT non compare: è la pulizia leggera riscritta con Lucene e dà gli stessi risultati.
+# ANALYZER_LIGHT non compare: è la pulizia leggera riscritta con Lucene, con risultati praticamente identici
+# (solo la normalizzazione NFKC manca). Il confronto è nella relazione, sezione E3.
 VARIANTS = {"RAW": "Testo grezzo", "WITH_PLACEHOLDERS": "Leggera + segnaposto", LIGHT: "Pulizia leggera",
             "NO_SPANS": "Leggera − repliche colspan", "NO_ICONS": "Leggera − icone",
             "ANALYZER_DEEP": "Custom con parentesi", "ANALYZER_DEEP_NO_NOTES": "Custom − parentesi",
