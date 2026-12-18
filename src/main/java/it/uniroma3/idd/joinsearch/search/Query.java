@@ -1,6 +1,7 @@
 package it.uniroma3.idd.joinsearch.search;
 
-import it.uniroma3.idd.joinsearch.data.ValueNormalizer;
+import it.uniroma3.idd.joinsearch.data.Tokenization;
+import it.uniroma3.idd.joinsearch.lucene.CellAnalyzers;
 
 import java.util.List;
 import java.util.Set;
@@ -16,7 +17,7 @@ public record Query(Set<String> tokens, String excludedTable, String excludedPag
 
     /** Query da valori liberi, normalizzati come quelli indicizzati. */
     public static Query ofValues(List<String> values) {
-        return new Query(ValueNormalizer.toSet(values), null, null);
+        return new Query(CellAnalyzers.tokens(Tokenization.SYSTEM.analyzer(), values), null, null);
     }
 
     /** Query da una colonna della collezione: la sua stessa tabella non è un risultato utile. */

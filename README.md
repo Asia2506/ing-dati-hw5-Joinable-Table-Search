@@ -56,19 +56,41 @@ values Roma; Milano; Torino; Napoli; La Spezia; Firenze
 Un `columnId` ha la forma `Pagina#tabella#colonna`. La prima ricerca è più lenta delle successive: la JVM
 e la cache del disco sono fredde.
 
-## Verifica di correttezza sul dataset
+## Esperimenti
 
-Confronta i top-10 di 200 query reali con il calcolo esatto senza indice (circa 90 secondi):
+Risultati e grafici sono in `results/eval`; obiettivi, metriche e discussione in
+[docs/relazione.md](docs/relazione.md). Per la presentazione: [docs/presentazione.md](docs/presentazione.md).
+
+| Esperimento | Classe in `it.uniroma3.idd.joinsearch.eval` | Durata indicativa |
+|---|---|---|
+| E1 correttezza sul dataset | `ExactnessExperiment` | 4 min |
+| E2 efficacia, E3 ablazione | `EffectivenessExperiment` | 20 min |
+| E2 coppie per il controllo manuale | `JudgmentSheet` | 1 min |
+| E4 costo, E6 confronto | `LatencyExperiment` | 10 min |
+| E5 scalabilità | `ScalabilityExperiment` | 5 min |
+
+Vanno eseguiti uno alla volta, a computer scarico, sostituendo il nome della classe:
 
 ```powershell
 .\mvnw.cmd -q compile exec:java "-Dexec.mainClass=it.uniroma3.idd.joinsearch.eval.ExactnessExperiment"
 ```
 
+Tabelle riassuntive e grafici:
+
+```powershell
+.\.venv\Scripts\python scripts\plot_eval.py
+```
+
+Gli indici degli esperimenti occupano circa 6 GB in `data/eval-indexes`; si possono cancellare alla fine.
+
 ## Come una tabella diventa un insieme di insiemi
 
 - **Insieme**: i valori distinti di una colonna. **Token**: il valore intero di una cella.
 - **Intestazione**: le righe iniziali composte solo da celle header. Le celle header successive sono valori.
-- **Normalizzazione**: Unicode NFKC, minuscole, spazi. Punteggiatura e accenti restano.
+- **Pulizia**: un `CustomAnalyzer` di Lucene (`CellAnalyzers.CLEAN`) uniforma minuscole e spazi e toglie residui di
+  icone, testo nascosto di Wikipedia (chiavi di ordinamento come `Czerniak, KonradKonrad Czerniak`, nomi di file come
+  `File:Dagger-14-plain.png`), parentesi, accenti e punteggiatura. I valori senza lettere, come i punteggi, non
+  perdono la punteggiatura.
 - **Nulli**: celle vuote e segnaposto (`—`, `-`, `n/a`, `unknown`, ...), esclusi dagli insiemi.
 
 ## Problemi noti

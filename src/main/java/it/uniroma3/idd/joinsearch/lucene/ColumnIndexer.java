@@ -2,7 +2,7 @@ package it.uniroma3.idd.joinsearch.lucene;
 
 import it.uniroma3.idd.joinsearch.data.Table;
 import it.uniroma3.idd.joinsearch.data.TableStore;
-import it.uniroma3.idd.joinsearch.data.ValueNormalizer;
+import it.uniroma3.idd.joinsearch.data.Tokenization;
 import it.uniroma3.idd.joinsearch.search.ColumnSet;
 import org.apache.lucene.document.Document;
 import org.apache.lucene.document.Field;
@@ -26,6 +26,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
+import java.util.function.Predicate;
 
 /**
  * Costruisce l'indice invertito token → colonne. Ogni colonna non vuota è un documento; ogni valore
@@ -51,6 +52,12 @@ public final class ColumnIndexer {
 
     /** Indicizza tutte le tabelle del file compatto, in parallelo. Sostituisce un indice esistente. */
     public static void build(TableStore.Reader tables, Directory directory) throws IOException {
+        build(tables, directory, Tokenization.SYSTEM, t -> true);
+    }
+
+    /** Variante per gli esperimenti: altra definizione dei token, o solo una parte delle tabelle. */
+    public static void build(TableStore.Reader tables, Directory directory, Tokenization tokenization,
+                             Predicate<Table> filter) throws IOException {
         int threads = Math.max(1, Runtime.getRuntime().availableProcessors() - 1);
         try (IndexWriter writer = new IndexWriter(directory, config().setRAMBufferSizeMB(1024));
              ExecutorService pool = Executors.newFixedThreadPool(threads)) {
@@ -59,7 +66,7 @@ public final class ColumnIndexer {
             Table table;
             do {
                 table = tables.next();
-                if (table != null) {
+                if (table != null && filter.test(table)) {
                     batch.add(table);
                 }
                 if (batch.size() == BATCH_TABLES || (table == null && !batch.isEmpty())) {
@@ -67,7 +74,7 @@ public final class ColumnIndexer {
                     batch = new ArrayList<>();
                     pending.add(pool.submit(() -> {
                         for (Table t : work) {
-                            add(writer, t);
+                            add(writer, t, tokenization);
                         }
                         return null;
                     }));
@@ -96,9 +103,9 @@ public final class ColumnIndexer {
                 .setIndexSort(new Sort(new SortField(COLUMN_ID, SortField.Type.STRING)));
     }
 
-    private static void add(IndexWriter writer, Table table) throws IOException {
+    private static void add(IndexWriter writer, Table table, Tokenization tokenization) throws IOException {
         for (Table.Column column : table.columns()) {
-            Set<String> tokens = ValueNormalizer.toSet(column.values());
+            Set<String> tokens = tokenization.tokens(table, column);
             if (!tokens.isEmpty()) {
                 writer.addDocument(document(
                         new ColumnSet(table.columnId(column), table.id(), table.page(), tokens), column.header()));

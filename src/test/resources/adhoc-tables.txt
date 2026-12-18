@@ -49,7 +49,7 @@ TRN | Torino
 XXX | —
 YYY |
 
-# Overlap 1: "Milano (MI)" non coincide con "Milano"
+# Overlap 2: le note tra parentesi sono ignorate, quindi "Milano (MI)" coincide con "Milano"
 == cantanti
 Nome | Luogo
 Anna | Roma

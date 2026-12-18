@@ -84,7 +84,7 @@ public abstract class TopKOverlapSearcherContract {
         TopKOverlapSearcher s = build(sets);
         Query q = Query.ofColumn(AdHocTables.column(sets, "citta#0"));
         assertEquals(results("province#1", 6, "musei#1", 5, "squadre#1", 5, "aeroporti#1", 3,
-                "squadre#0", 2, "cantanti#1", 1, "capitali#0", 1), s.search(q, 100));
+                "cantanti#1", 2, "squadre#0", 2, "capitali#0", 1), s.search(q, 100));
         assertEquals(results("province#1", 6, "musei#1", 5), s.search(q, 2));
     }
 
